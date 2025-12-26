@@ -1,19 +1,36 @@
-# [Image Digit Classification using Convolutional Neural Networks (CNN)](http://13.61.7.36:8501/)
+# Handwritten Digit Classification (CNN + Streamlit)
 
-## DataSet:
+Convolutional Neural Network (CNN) trained for handwritten digit recognition and served through an interactive **Streamlit** image-upload app.
 
-the link is [here](https://www.kaggle.com/competitions/digit-recognizer)
+![TensorFlow](https://img.shields.io/badge/Keras-3.5.0-D00000?style=flat-square&logo=keras&logoColor=fff)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=flat-square&logo=streamlit&logoColor=fff)
+![Dataset](https://img.shields.io/badge/Kaggle-Digit_Recognizer-20BEFF?style=flat-square&logo=kaggle&logoColor=fff)
 
-![alt text](image.png)
+![Digit classification preview](image.png)
 
-Each image is 28 pixels in height and 28 pixels in width, for a total of 784 pixels in total. Each pixel has a single pixel-value associated with it, indicating the lightness or darkness of that pixel, with higher numbers meaning darker. This pixel-value is an integer between 0 and 255, inclusive.
+---
 
-The training data set, (train.csv), has 785 columns. The first column, called "label", is the digit that was drawn by the user. The rest of the columns contain the pixel-values of the associated image.
+## Overview
 
-## Outline:
+Trained on the [Kaggle Digit Recognizer](https://www.kaggle.com/competitions/digit-recognizer) dataset of 28×28 grayscale handwritten digits (`0–9`), this project ships both the training notebook and the saved Keras model (`best_model.keras`). The Streamlit app (`app.py`) converts uploaded images to inverted 28×28 normalized grayscale tensors and runs live inference.
 
-- **Load the data set**
-- **preprocessed the data**
-- **Split the data**
-- **What is CNN**
-- **implementation with the help of keras**
+## Key Contents
+
+| Path | Description |
+| :--- | :--- |
+| `image-digit-classification-using-cnn-0-993-score.ipynb` | CNN training and evaluation notebook |
+| `best_model.keras` | Saved Keras CNN model weights and architecture |
+| `app.py` | Streamlit web application for digit image upload and prediction |
+| `image.png` | Project visual preview |
+| `requirements.txt` | Pinned Python dependencies |
+
+## How to Run
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+---
+
+[← Back to End-to-End ML Projects](../README.md)

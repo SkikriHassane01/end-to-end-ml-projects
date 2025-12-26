@@ -1,41 +1,44 @@
-## Predict Salary Analysis
-This is a demo project to elaborate how Machine Learn Models are deployed on production using Flask API
+# Salary Prediction Flask API (AWS Elastic Beanstalk)
 
-### Prerequisites
-You must have Scikit Learn, Pandas (for Machine Leraning Model) and Flask (for API) installed.
+Flask web application serving a pickled **Scikit-learn** salary prediction model trained on `hiring.csv`, packaged with **AWS Elastic Beanstalk** (`.ebextensions/`) and **Serverless Framework** (`serverless.yml`) configurations.
 
-### Project Structure
-This project has four major parts :
-1. model.py - This contains code fot our Machine Learning model to predict employee salaries absed on trainign data in 'hiring.csv' file.
-2. app.py - This contains Flask APIs that receives employee details through GUI or API calls, computes the precited value based on our model and returns it.
-3. request.py - This uses requests module to call APIs already defined in app.py and dispalys the returned value.
-4. templates - This folder contains the HTML template to allow user to enter employee detail and displays the predicted employee salary.
+![Flask](https://img.shields.io/badge/Flask-3.0.3-000000?style=flat-square&logo=flask&logoColor=fff)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.5.2-F7931E?style=flat-square&logo=scikitlearn&logoColor=fff)
+![AWS](https://img.shields.io/badge/AWS-Elastic_Beanstalk-232F3E?style=flat-square&logo=amazonaws&logoColor=fff)
 
-### Running the project
-1. Ensure that you are in the project home directory. Create the machine learning model by running below command -
-```
+![Homepage](http://www.thepythonblog.com/wp-content/uploads/2019/02/Homepage.png)
+![Result](http://www.thepythonblog.com/wp-content/uploads/2019/02/Result.png)
+
+---
+
+## Overview
+
+A compact production-deployment demo showing how to train a regression model on `hiring.csv`, serialize it to `model.pkl`, and expose predictions through a Flask HTML interface (`application.py` + `templates/index.html`) as well as a client request script (`request.py`).
+
+## Key Contents
+
+| Path | Description |
+| :--- | :--- |
+| `hiring.csv` | Small training dataset (experience, test score, interview score, salary) |
+| `model.py` | Data prep, model training, and `model.pkl` serialization |
+| `model.pkl` | Saved trained regression model |
+| `application.py` | Flask application (`/` form UI and `/predict` POST endpoint) |
+| `request.py` | Sample client POST request script |
+| `templates/index.html` | HTML form template |
+| `.ebextensions/my-config.config` | AWS Elastic Beanstalk configuration |
+| `serverless.yml` / `package.json` | Serverless Framework WSGI deployment config (`python3.11`) |
+| `requirements.txt` | Pinned Python dependencies |
+
+## How to Run
+
+```bash
+pip install -r requirements.txt
+# Optional: retrain and regenerate model.pkl
 python model.py
+# Start Flask server
+python application.py
 ```
-This would create a serialized version of our model into a file model.pkl
 
-2. Run app.py using below command to start Flask API
-```
-python app.py
-```
-By default, flask will run on port 5000.
+---
 
-3. Navigate to URL http://localhost:5000
-
-You should be able to view the homepage as below :
-![alt text](http://www.thepythonblog.com/wp-content/uploads/2019/02/Homepage.png)
-
-Enter valid numerical values in all 3 input boxes and hit Predict.
-
-If everything goes well, you should  be able to see the predcited salary vaule on the HTML page!
-![alt text](http://www.thepythonblog.com/wp-content/uploads/2019/02/Result.png)
-
-4. You can also send direct POST requests to FLask API using Python's inbuilt request module
-Run the beow command to send the request with some pre-popuated values -
-```
-python request.py
-```
+[← Back to End-to-End ML Projects](../README.md)
